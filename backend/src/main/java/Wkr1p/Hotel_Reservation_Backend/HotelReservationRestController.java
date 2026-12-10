@@ -9,15 +9,11 @@ import org.springframework.web.bind.annotation.*;
 public class HotelReservationRestController {
 
     @PostMapping("/sendtext")
-    public String test(@RequestBody(required = false) String text) {
+    public String test(@RequestBody String text) {
         if(text.trim().isEmpty()){
             return "Не отправляй пустой текст";
         }
 
-        if (text.toLowerCase().equals(""))
-        {
-            return "Пидора ответ";
-        }
-        return "Вот пришел текст: " + text + " ЕСЛИ ЧТО ЭТО ОТ БЕКЕНДА, напиши слово нет";
+        return "Вот пришел текст: " + text + " сообщение от бэкенда";
     }
 }
