@@ -1,11 +1,13 @@
-package Wkr1p.Hotel_Reservation_Backend.Object;
+package Wkr1p.Hotel_Reservation_Backend.Entity;
 
 
 import jakarta.persistence.*;
+import lombok.Getter;
 
+@Getter
 @Entity
 @Table(name = "hotel")
-public class Hotel {
+public class Hotels {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -20,21 +22,11 @@ public class Hotel {
     @Column(name = "descriptions")
     private String descriptions;
 
+    @Column(name = "rating")
+    private int rating;
 
-    public Hotel(){
-    }
 
-    public int getPrice(){
-        return price;
-    }
-    public String getName(){
-        return name;
-    }
-    public String getDescriptions(){
-        return descriptions;
-    }
-    public int getId(){
-        return id;
+    public Hotels(){
     }
 
 }
