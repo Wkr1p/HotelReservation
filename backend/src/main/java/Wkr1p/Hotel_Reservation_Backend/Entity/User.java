@@ -1,7 +1,9 @@
 package Wkr1p.Hotel_Reservation_Backend.Entity;
 
 
+import jakarta.annotation.Nullable;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 
 @Getter
@@ -11,17 +13,25 @@ public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id")
+    @NotNull
+    @Column(name = "id", nullable = false)
     private int id;
-    @Column(name = "login")
+
+    @NotNull
+    @Column(name = "login", nullable = false)
     private String login;
-    @Column(name = "password")
+
+    @NotNull
+    @Column(name = "password", nullable = false)
     private String password;
-    @Column(name = "email")
+
+    @NotNull
+    @Column(name = "email", nullable = false)
     private String email;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "status")
+    @NotNull
+    @Column(name = "status", nullable = false)
     private UserStatus status;
 
     public User(){
@@ -32,5 +42,4 @@ public class User {
         this.password = password;
         this.status = userStatus;
     }
-
 }

@@ -2,7 +2,7 @@ package Wkr1p.Hotel_Reservation_Backend.RestController;
 
 
 import Wkr1p.Hotel_Reservation_Backend.Entity.Hotels;
-import Wkr1p.Hotel_Reservation_Backend.Servies.HotelsService;
+import Wkr1p.Hotel_Reservation_Backend.Service.HotelsService;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;

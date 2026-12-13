@@ -1,9 +1,8 @@
-package Wkr1p.Hotel_Reservation_Backend.Servies;
+package Wkr1p.Hotel_Reservation_Backend.Service;
 
 import Wkr1p.Hotel_Reservation_Backend.Interface.HotelsRepository;
 import Wkr1p.Hotel_Reservation_Backend.Entity.Hotels;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -12,7 +11,7 @@ public class HotelsService {
 
     private final HotelsRepository hotelsRepository;
 
-    private HotelsService(
+    public HotelsService(
             HotelsRepository hotelsRepository
 
     ){

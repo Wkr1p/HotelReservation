@@ -2,6 +2,7 @@ package Wkr1p.Hotel_Reservation_Backend.Entity;
 
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 
 @Getter
@@ -11,18 +12,24 @@ public class Hotels {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @NotNull
+    @Column(name = "id", nullable = false)
     private int id;
 
-    @Column(name = "price")
+    @NotNull
+    @Column(name = "price", nullable = false)
     private int price;
 
-    @Column(name = "name")
+    @NotNull
+    @Column(name = "name", nullable = false)
     private String name;
 
-    @Column(name = "descriptions")
+    @NotNull
+    @Column(name = "descriptions", nullable = false)
     private String descriptions;
 
-    @Column(name = "rating")
+    @NotNull
+    @Column(name = "rating", nullable = false)
     private int rating;
 
 
