@@ -8,7 +8,6 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class HotelsReservationApplication {
 
 	public static void main(String[] args) {
-
 		SpringApplication.run(HotelsReservationApplication.class, args);
 	}
 

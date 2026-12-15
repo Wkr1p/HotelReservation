@@ -5,6 +5,9 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 
+import java.util.HashSet;
+import java.util.Set;
+
 @Getter
 @Entity
 @Table(name = "hotel")
@@ -32,6 +35,18 @@ public class Hotels {
     @Column(name = "rating", nullable = false)
     private int rating;
 
+    @NotNull
+    @Enumerated(EnumType.STRING)
+    @Column(name = "reservation_status", nullable = false)
+    private HotelReservationStatus reservationStatus;
+
+    @ManyToMany
+    @JoinTable(
+            name = "hotel_category",
+            joinColumns = @JoinColumn(name = "id_hotel"),
+            inverseJoinColumns = @JoinColumn(name = "id_category")
+    )
+    private Set<Categories> categories = new HashSet<>();
 
     public Hotels(){
     }

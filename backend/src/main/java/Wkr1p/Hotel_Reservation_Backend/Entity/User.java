@@ -5,6 +5,10 @@ import jakarta.annotation.Nullable;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import java.util.HashSet;
+import java.util.Set;
 
 @Getter
 @Entity
@@ -34,6 +38,16 @@ public class User {
     @Column(name = "status", nullable = false)
     private UserStatus status;
 
+    @ManyToMany
+    @NotNull
+    @JoinTable(name = "users_booked_hotels",
+            joinColumns = @JoinColumn(name = "user_id"),
+            inverseJoinColumns = @JoinColumn(name = "booked_hotels_id"))
+    private final Set<Hotels> bookedHotels = new HashSet<>();
+
+    public void SetBookedHotels(Hotels hotels){
+        this.bookedHotels.add(hotels);
+    }
     public User(){
     }
     public User(String login, String email, String password, UserStatus userStatus){

@@ -36,17 +36,17 @@ public class AuthService {
                     UserStatus.USER));
             return "200";
         }catch (DataIntegrityViolationException e){
-            String couse = e.getMostSpecificCause().getMessage();
-            if (couse != null && couse.contains("login")){
+            String cause = e.getMostSpecificCause().getMessage();
+            if (cause != null && cause.contains("login")){
                 return "Этот логин уже существует";
             }
-            if (couse != null && couse.contains("email")){
+            if (cause != null && cause.contains("email")){
                 return "Эта почта уже привязана";
             }
             return "400";
         }
     }
-    private User checkLogin(String login){
+    public User checkLogin(String login){
         User user;
         Optional<User> userOptional = usersRepository.findUserByLogin(login);
         if (userOptional.isPresent()){
