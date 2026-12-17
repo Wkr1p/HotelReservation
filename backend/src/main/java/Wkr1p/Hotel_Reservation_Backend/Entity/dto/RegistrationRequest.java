@@ -6,7 +6,7 @@ import jakarta.validation.constraints.Size;
 import lombok.Data;
 
 @Data
-public class AuthRequest {
+public class RegistrationRequest {
     @NotBlank(message = "Логин не может быть пустым")
     @Size(min = 3, max = 16, message = "Логин может быть от 3 до 16")
     @Pattern(regexp = "^[0-9a-zA-Z_.-]+$",

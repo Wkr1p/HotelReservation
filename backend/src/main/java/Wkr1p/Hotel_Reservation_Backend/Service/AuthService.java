@@ -3,11 +3,14 @@ package Wkr1p.Hotel_Reservation_Backend.Service;
 
 import Wkr1p.Hotel_Reservation_Backend.Entity.User;
 import Wkr1p.Hotel_Reservation_Backend.Entity.UserStatus;
-import Wkr1p.Hotel_Reservation_Backend.Entity.dto.AuthRequest;
+import Wkr1p.Hotel_Reservation_Backend.Entity.dto.LoginRequest;
+import Wkr1p.Hotel_Reservation_Backend.Entity.dto.RegistrationRequest;
 import Wkr1p.Hotel_Reservation_Backend.Interface.UsersRepository;
 import Wkr1p.Hotel_Reservation_Backend.config.SecurityConfig;
+import Wkr1p.Hotel_Reservation_Backend.security.JwtService;
 import jakarta.validation.Valid;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -18,17 +21,21 @@ import java.util.Optional;
 public class AuthService {
     private final UsersRepository usersRepository;
     private final SecurityConfig securityConfig;
+    private final JwtService jwtService;
 
     public AuthService(
             UsersRepository usersRepository,
-            SecurityConfig securityConfig
+            SecurityConfig securityConfig,
+            JwtService jwtService
     ){
         this.usersRepository = usersRepository;
         this.securityConfig = securityConfig;
+        this.jwtService = jwtService;
     }
 
-    public String registerUser(AuthRequest registerRequest) {
+    public String registerUser(RegistrationRequest registerRequest) {
         try {
+            jwtService.generatedJwtToken(registerRequest.getLogin());
             usersRepository.save(new User(
                     registerRequest.getLogin(),
                     registerRequest.getEmail(),
@@ -56,20 +63,31 @@ public class AuthService {
             return null;
         }
     }
-    public String checkIdentityUser(AuthRequest authRequest){
-        String loginOpt = authRequest.getLogin();
-        String password = authRequest.getPassword();
-        User user = checkLogin(loginOpt);
+    public ResponseEntity<String> checkIdentityUser(LoginRequest loginRequest){
+        String login = loginRequest.getLogin();
+        String password = loginRequest.getPassword();
+        User user = checkLogin(login);
 
         if (user == null){
-            return "Нету такого пользователя";
+            return ResponseEntity.status(HttpStatusCode.valueOf(401))
+                    .body("ПОЛЬЗОВАТЕЛЬ НЕ НАЙДЕН!!!!!!");
         }
 
         String passwordOpt = user.getPassword();
         if (securityConfig.passwordEncoder().matches(password, passwordOpt)){
-            return "200";
+            String token = jwtService.generatedJwtToken(login);
+            ResponseCookie cookie = ResponseCookie.from("refreshToken", token)
+                    .httpOnly(true)
+                    .secure(true)
+                    .sameSite("Strict")
+                    .build();
+
+            return ResponseEntity.ok()
+                    .header(HttpHeaders.SET_COOKIE, cookie.toString())
+                    .body("Ну вроде все ок");
         }else{
-            return "Пароль не подходят";
+            return ResponseEntity.status(HttpStatusCode.valueOf(401))
+                    .body("ПАРОЛЬ НЕ ПАДХОДИТ");
         }
     }
 }

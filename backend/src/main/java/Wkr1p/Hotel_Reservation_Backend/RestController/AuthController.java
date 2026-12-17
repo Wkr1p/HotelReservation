@@ -1,13 +1,11 @@
 package Wkr1p.Hotel_Reservation_Backend.RestController;
 
 
-import Wkr1p.Hotel_Reservation_Backend.Entity.User;
-import Wkr1p.Hotel_Reservation_Backend.Entity.UserStatus;
-import Wkr1p.Hotel_Reservation_Backend.Entity.dto.AuthRequest;
-import Wkr1p.Hotel_Reservation_Backend.Interface.UsersRepository;
+import Wkr1p.Hotel_Reservation_Backend.Entity.dto.LoginRequest;
+import Wkr1p.Hotel_Reservation_Backend.Entity.dto.RegistrationRequest;
 import Wkr1p.Hotel_Reservation_Backend.Service.AuthService;
-import Wkr1p.Hotel_Reservation_Backend.config.SecurityConfig;
 import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -22,12 +20,12 @@ public class AuthController {
         this.authService = authService;
     }
     @PostMapping("/login")
-    public String login(@Valid @RequestBody AuthRequest loginRequest){
+    public ResponseEntity<String> login(@Valid @RequestBody LoginRequest loginRequest){
         return authService.checkIdentityUser(loginRequest);
     }
 
     @PostMapping("/regisration")
-    public String registration(@Valid @RequestBody AuthRequest registerRequest){
+    public String registration(@Valid @RequestBody RegistrationRequest registerRequest){
         return authService.registerUser(registerRequest);
     }
 }

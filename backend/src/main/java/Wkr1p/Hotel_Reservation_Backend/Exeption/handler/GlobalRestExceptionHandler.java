@@ -1,9 +1,14 @@
 package Wkr1p.Hotel_Reservation_Backend.Exeption.handler;
 
 
+import io.jsonwebtoken.ExpiredJwtException;
+import io.jsonwebtoken.security.SignatureException;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpStatus;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.util.HashMap;
@@ -13,6 +18,7 @@ import java.util.Map;
 public class GlobalRestExceptionHandler {
 
     @ExceptionHandler
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
     public Map<String, String> validationAuthException(MethodArgumentNotValidException er){
         Map<String, String> errors = new HashMap<>();
                 er
@@ -26,4 +32,19 @@ public class GlobalRestExceptionHandler {
         return errors;
     }
 
+    @ExceptionHandler
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    public Map<String, String> validationTokenException(SignatureException er){
+        Map<String, String> errors = new HashMap<>();
+        errors.put("errorMessage", "Неверный токен");
+        return errors;
+    }
+
+    @ExceptionHandler
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    public Map<String, String> tokenTimeException(ExpiredJwtException er){
+        Map<String, String> errors = new HashMap<>();
+        errors.put("errorMessage", "Время токена истекло");
+        return errors;
+    }
 }

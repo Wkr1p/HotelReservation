@@ -13,17 +13,11 @@ import java.util.List;
 public class HotelsService {
 
     private final HotelsRepository hotelsRepository;
-    private final AuthService authService;
-    private final UsersRepository usersRepository;
 
     public HotelsService(
-            HotelsRepository hotelsRepository,
-            AuthService authService,
-            UsersRepository usersRepository
+            HotelsRepository hotelsRepository
     ){
         this.hotelsRepository = hotelsRepository;
-        this.authService = authService;
-        this.usersRepository = usersRepository;
     }
 
     public List<Hotels> getAllHotel(){
@@ -36,20 +30,5 @@ public class HotelsService {
             return null;
         }
         return hotelsRepository.getReferenceById(id);
-    }
-
-    public String reservationHotel(ReservationRequest reservationRequest, int id){
-        String login = reservationRequest.getAccessToken();
-        User user = authService.checkLogin(login);
-        Hotels hotel = hotelsRepository.findHotelsById(id).orElse(null);
-        if(user == null)
-        {
-            return null;
-        }
-        System.out.println(user.getBookedHotels());
-        user.SetBookedHotels(hotel);
-        usersRepository.save(user);
-        System.out.println(user.getBookedHotels());
-        return "200";
     }
 }
