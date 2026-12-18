@@ -1,6 +1,7 @@
 package Wkr1p.Hotel_Reservation_Backend.security;
 
 
+import Wkr1p.Hotel_Reservation_Backend.Entity.User;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
@@ -11,6 +12,7 @@ import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZonedDateTime;
@@ -31,36 +33,32 @@ public class JwtService {
     }
 
 
-    public String generatedJwtToken(String login){
+    public String generateAccessToken(User user) {
+        return buildToken(user.getLogin(), Map.of("role", user.getStatus()), Duration.ofMinutes(15));
+    }
+
+    public String generateRefreshToken(User user) {
+        return buildToken(user.getLogin(), Map.of(), Duration.ofDays(31));
+    }
+
+    private String buildToken(String subject, Map<String, Object> claims, Duration lifetime) {
         return Jwts.builder()
                 .header().add("typ", "JWT")
                 .add("alg", "HS256")
                 .and()
-                .subject(login)
-                .claim("role", "ADMIN")
+                .subject(subject)
+                .claims(claims)
                 .issuedAt(new Date())
-                .expiration(Date.from(
-                        Instant.now()
-                                .plusSeconds(900)
-                        ))
+                .expiration(Date.from(Instant.now().plus(lifetime)))
                 .signWith(secretToken)
                 .compact();
     }
-    private Claims getUserFromJwtToken(String accessToken){
+
+    public Claims getUserFromJwtToken(String accessToken){
         return Jwts.parser()
                 .verifyWith(secretToken)
                 .build()
                 .parseSignedClaims(accessToken)
                 .getPayload();
     }
-
-    public Map<String, String> getAllInfo(String accessToken){
-        Map<String, String> cache = new HashMap<>();
-        Claims claims = getUserFromJwtToken(accessToken);
-        cache.put("login", claims.getSubject());
-        cache.put("role", claims.get("role", String.class));
-        return cache;
-    }
-
-
 }

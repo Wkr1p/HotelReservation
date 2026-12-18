@@ -11,4 +11,8 @@ import java.util.Optional;
 public interface HotelsRepository extends JpaRepository<Hotels, Integer> {
 
     Optional<Hotels> findHotelsById(int id);
+
+    Boolean existsById(int id);
+
+    List<Hotels> id(int id);
 }

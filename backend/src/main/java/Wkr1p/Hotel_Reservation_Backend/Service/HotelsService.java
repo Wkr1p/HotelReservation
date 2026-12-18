@@ -25,7 +25,7 @@ public class HotelsService {
     }
 
     public Hotels searchHotelId(int id){
-        if (hotelsRepository.getReferenceById(id) == null || hotelsRepository.getReferenceById(id).equals(""))
+        if (!hotelsRepository.existsById(id))
         {
             return null;
         }

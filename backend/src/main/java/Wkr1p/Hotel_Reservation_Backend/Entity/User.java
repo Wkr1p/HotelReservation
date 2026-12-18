@@ -17,9 +17,8 @@ public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @NotNull
     @Column(name = "id", nullable = false)
-    private int id;
+    private Integer id;
 
     @NotNull
     @Column(name = "login", nullable = false)

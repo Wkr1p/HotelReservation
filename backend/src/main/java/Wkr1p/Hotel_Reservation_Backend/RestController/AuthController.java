@@ -1,6 +1,7 @@
 package Wkr1p.Hotel_Reservation_Backend.RestController;
 
 
+import Wkr1p.Hotel_Reservation_Backend.Entity.dto.AuthResponse;
 import Wkr1p.Hotel_Reservation_Backend.Entity.dto.LoginRequest;
 import Wkr1p.Hotel_Reservation_Backend.Entity.dto.RegistrationRequest;
 import Wkr1p.Hotel_Reservation_Backend.Service.AuthService;
@@ -20,8 +21,8 @@ public class AuthController {
         this.authService = authService;
     }
     @PostMapping("/login")
-    public ResponseEntity<String> login(@Valid @RequestBody LoginRequest loginRequest){
-        return authService.checkIdentityUser(loginRequest);
+    public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest loginRequest){
+        return authService.loginUser(loginRequest);
     }
 
     @PostMapping("/regisration")

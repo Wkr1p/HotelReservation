@@ -3,6 +3,8 @@ package Wkr1p.Hotel_Reservation_Backend.Exeption.handler;
 
 import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.security.SignatureException;
+import jakarta.persistence.EntityExistsException;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.FieldError;
@@ -46,5 +48,17 @@ public class GlobalRestExceptionHandler {
         Map<String, String> errors = new HashMap<>();
         errors.put("errorMessage", "Время токена истекло");
         return errors;
+    }
+
+    @ExceptionHandler
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    public String entityNotException(EntityNotFoundException er){
+        return er.getMessage();
+    }
+
+    @ExceptionHandler
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    public String entityExistException(EntityExistsException er){
+        return er.getMessage();
     }
 }
