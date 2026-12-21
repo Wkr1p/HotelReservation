@@ -5,8 +5,13 @@ import org.springframework.data.repository.CrudRepository;
 
 import java.util.Optional;
 
-public interface RefreshTokenRepository extends CrudRepository<RefreshToken, Integer> {
+public interface RefreshTokenRepository extends CrudRepository<RefreshToken, String> {
 
     Optional<RefreshToken> findByUserId(Integer userId);
+    Optional<RefreshToken> findByToken(String token);
+
+    Boolean existsByToken(String token);
+
+    void deleteByToken(String token);
 
 }

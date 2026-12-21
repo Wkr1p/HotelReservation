@@ -2,6 +2,7 @@ package Wkr1p.Hotel_Reservation_Backend.Exeption.handler;
 
 
 import io.jsonwebtoken.ExpiredJwtException;
+import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.security.SignatureException;
 import jakarta.persistence.EntityExistsException;
 import jakarta.persistence.EntityNotFoundException;
@@ -46,7 +47,7 @@ public class GlobalRestExceptionHandler {
     @ResponseStatus(HttpStatus.UNAUTHORIZED)
     public Map<String, String> tokenTimeException(ExpiredJwtException er){
         Map<String, String> errors = new HashMap<>();
-        errors.put("errorMessage", "Время токена истекло");
+        errors.put("errorMessage", er.getMessage());
         return errors;
     }
 
@@ -56,9 +57,9 @@ public class GlobalRestExceptionHandler {
         return er.getMessage();
     }
 
-    @ExceptionHandler
+    @ExceptionHandler(JwtException.class)
     @ResponseStatus(HttpStatus.UNAUTHORIZED)
-    public String entityExistException(EntityExistsException er){
-        return er.getMessage();
+    public String jwtException(JwtException e){
+        return e.getMessage();
     }
 }
